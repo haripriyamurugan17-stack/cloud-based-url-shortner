@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL History - LinkCloud</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <header class="navbar">
+            <h2>⚡ Link<span>Cloud</span></h2>
+            <a href="/" style="color:#22d3ee;">Home</a>
+        </header>
+
+        <section class="hero">
+            <p class="welcome">YOUR LINK COLLECTION</p>
+            <h1>URL <span>History</span></h1>
+            <p class="subtitle">View all your previously created short links.</p>
+        </section>
+
+        <section class="main-card">
+            {% if urls %}
+                {% for code, original in urls %}
+                <div class="result">
+                    <h3>Short Link</h3>
+                    <a href="{{ url_for('redirect_url', code=code) }}" target="_blank">
+                        {{ request.host_url }}{{ code }}
+                    </a>
+                    <p style="margin-top:12px; overflow-wrap:anywhere;">
+                        {{ original }}
+                    </p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No URLs created yet.</p>
+            {% endif %}
+        </section>
+
+        <footer>
+            LinkCloud | URL History
+        </footer>
+
+    </div>
+
+</body>
+</html>

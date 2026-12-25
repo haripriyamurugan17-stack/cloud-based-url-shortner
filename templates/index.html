@@ -3,37 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud-Based URL Shortener</title>
+    <title>Cloud URL Shortener</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <div class="container">
-        <h1>URL Shortener</h1>
-        <p>Convert your long URLs into short links instantly.</p>
+    <div class="dashboard">
 
-        <form method="POST">
-            <input
-                type="url"
-                name="url"
-                placeholder="Paste your long URL here..."
-                required
-            >
-            <button type="submit">Shorten URL</button>
-        </form>
+        <header class="navbar">
+            <h2>⚡ Link<span>Cloud</span></h2>
+            <div class="nav-tag">CLOUD BASED PROJECT</div>
+        </header>
 
-        {% if short_url %}
-        <div class="result">
-            <h3>Your Short URL</h3>
-            <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
-        </div>
-        {% endif %}
+        <section class="hero">
+            <p class="welcome">WELCOME TO LINKCLOUD</p>
+            <h1>Make Your Long Links<br>
+                <span>Short & Smart.</span>
+            </h1>
+            <p class="subtitle">
+                Shorten, manage and track your URLs in one place.
+            </p>
+        </section>
 
-        {% if error %}
-        <div class="error">
-            {{ error }}
-        </div>
-        {% endif %}
+        <section class="main-card">
+            <h2>Shorten Your URL</h2>
+            <p>Paste your long link below to create a short link.</p>
+
+            <form method="POST">
+                <input
+                    type="url"
+                    name="url"
+                    placeholder="https://example.com/your-long-url"
+                    required
+                >
+                <button type="submit">Generate Short URL →</button>
+            </form>
+
+            {% if short_url %}
+            <div class="result">
+                <h3>Your Short URL is Ready!</h3>
+                <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+                <br><br>
+<a href="{{ url_for('generate_qr', code=short_url.split('/')[-1]) }}"
+   target="_blank">
+   Download QR Code
+</a>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>URL Shortening</h3>
+                <p>Convert long URLs into simple short links.</p>
+            </div>
+
+<div class="feature-card">
+    <div class="feature-icon">▦</div>
+    <h3>QR Code Generator</h3>
+    <p>Generate and download QR codes instantly.</p>
+    <a href="/qr-generator" style="color:#22d3ee;">Create Short URL & QR</a>
+</div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>URL History</h3>
+                <p>View and manage your previously created links.</p>
+                <a href="/history" style="color:#22d3ee;">View URL History →</a>
+            </div>
+        </section>
+
+        <footer>
+            Cloud-Based URL Shortener | Built with Python & Flask
+        </footer>
+
     </div>
 
 </body>

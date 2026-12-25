@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - LinkCloud</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="navbar">
+            <h2>⚡ Link<span>Cloud</span></h2>
+            <a href="/" style="color:#22d3ee;">Home</a>
+        </header>
+
+        <section class="hero">
+            <p class="welcome">QR CODE GENERATOR</p>
+            <h1>Create Your <span>QR Code</span></h1>
+            <p class="subtitle">Enter your short URL and generate a QR code.</p>
+        </section>
+
+        <section class="main-card">
+            <input type="text" id="shortUrl"
+                   placeholder="Paste your short URL here"
+                   style="width:100%; padding:15px; margin-bottom:20px;">
+
+            <button onclick="generateQR()">Generate QR Code</button>
+
+            <div id="qrResult" style="text-align:center; margin-top:25px;"></div>
+        </section>
+
+        <footer>LinkCloud | QR Code Generator</footer>
+    </div>
+
+    <script>
+        function generateQR() {
+            const url = document.getElementById("shortUrl").value.trim();
+            const result = document.getElementById("qrResult");
+
+            if (!url) {
+                alert("Please enter your short URL!");
+                return;
+            }
+
+            try {
+                const code = new URL(url).pathname.split("/").filter(Boolean).pop();
+
+                if (!code) {
+                    alert("Please enter a valid short URL!");
+                    return;
+                }
+
+                result.innerHTML = `
+                    <img src="/qr/${encodeURIComponent(code)}"
+                         alt="QR Code" style="width:200px;">
+                    <br><br>
+                    <a href="/qr/${encodeURIComponent(code)}" download="qrcode.png">
+                        Download QR Code
+                    </a>
+                `;
+            } catch {
+                alert("Please enter a valid short URL!");
+            }
+        }
+    </script>
+</body>
+</html>
