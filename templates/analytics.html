@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkCloud - Analytics</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .analytics-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 25px;
+            color: white;
+        }
+
+        .analytics-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .analytics-heading h1 {
+            color: #22d3ee;
+            font-size: 32px;
+        }
+
+        .analytics-heading p {
+            margin-top: 10px;
+            color: #cbd5e1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            border: 1px solid #6366f1;
+            box-shadow: 0 0 25px rgba(34,211,238,.15);
+        }
+
+        .stat-card h3 {
+            color: #c4b5fd;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 38px;
+            color: #22d3ee;
+        }
+
+        .analytics-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111827;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .analytics-table th,
+        .analytics-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+            overflow-wrap: anywhere;
+        }
+
+        .analytics-table th {
+            background: #312e81;
+            color: #22d3ee;
+        }
+
+        .analytics-table td {
+            color: #e2e8f0;
+        }
+
+        .click-badge {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 20px;
+            background: rgba(34,211,238,.15);
+            color: #22d3ee;
+            font-weight: bold;
+        }
+
+        .analytics-back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: linear-gradient(135deg, #7c3aed, #0891b2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        @media(max-width: 650px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-container {
+                padding: 12px;
+            }
+
+            .analytics-table th,
+            .analytics-table td {
+                padding: 10px 7px;
+                font-size: 12px;
+            }
+
+            .analytics-heading h1 {
+                font-size: 25px;
+            }
+        }
+
+        body.light-mode .analytics-container {
+            color: #1e293b;
+        }
+
+        body.light-mode .analytics-table {
+            background: white;
+        }
+
+        body.light-mode .analytics-table td {
+            color: #1e293b;
+        }
+
+        body.light-mode .analytics-heading p {
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="analytics-container">
+
+        <div class="analytics-heading">
+            <h1>📊 LinkCloud Analytics</h1>
+            <p>Track your shortened URLs and their performance.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>🔗 Total Short URLs</h3>
+                <h2>{{ total_urls }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>👆 Total Clicks</h3>
+                <h2>{{ total_clicks }}</h2>
+            </div>
+
+        </div>
+
+        <h2 style="margin-bottom:20px; color:#22d3ee;">
+            URL Performance Details
+        </h2>
+
+        <table class="analytics-table">
+
+            <thead>
+                <tr>
+                    <th>Short Code</th>
+                    <th>Original URL</th>
+                    <th>Total Clicks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for url in urls %}
+                <tr>
+                    <td>{{ url[0] }}</td>
+                    <td>{{ url[1] }}</td>
+                    <td>
+                        <span class="click-badge">
+                            {{ url[2] }} Clicks
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="3" class="empty-message">
+                        No URLs created yet.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <a href="/" class="analytics-back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

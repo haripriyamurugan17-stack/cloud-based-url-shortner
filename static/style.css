@@ -230,3 +230,413 @@ footer {
         font-size: 9px;
     }
 }
+.light-mode {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.light-mode .main-card,
+.light-mode .feature-card {
+    background: #ffffff;
+    color: #1e293b;
+}
+
+.light-mode .hero h1,
+.light-mode .main-card h2,
+.light-mode .feature-card h3 {
+    color: #1e293b;
+}
+/* ===== LINKCLOUD ANIMATED BACKGROUND ===== */
+
+body {
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle, rgba(34,211,238,0.35) 1px, transparent 2px),
+        radial-gradient(circle at 80% 20%, rgba(124,58,237,0.22), transparent 35%),
+        radial-gradient(circle at 15% 80%, rgba(34,211,238,0.15), transparent 35%);
+    background-size: 35px 35px, 100% 100%, 100% 100%;
+    animation: backgroundGlow 8s ease-in-out infinite alternate;
+}
+
+body::before {
+    content: "☁️";
+    position: fixed;
+    top: 18%;
+    right: 5%;
+    font-size: 100px;
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatCloud 7s ease-in-out infinite;
+}
+
+body::after {
+    content: "🔗";
+    position: fixed;
+    bottom: 12%;
+    left: 5%;
+    font-size: 65px;
+    opacity: 0.16;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatCloud 6s ease-in-out infinite reverse;
+}
+
+/* Background Glow */
+
+@keyframes backgroundGlow {
+    from {
+        background-position: 0 0, 0 0, 0 0;
+    }
+    to {
+        background-position: 35px 35px, 20px 10px, -20px 15px;
+    }
+}
+
+/* Floating Cloud Animation */
+
+@keyframes floatCloud {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+/* Feature Card Animation */
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #22d3ee;
+    box-shadow: 0 0 25px rgba(34,211,238,0.25);
+}
+
+/* Button Glow */
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    box-shadow: 0 0 20px rgba(34,211,238,0.35);
+}
+
+/* Four Feature Cards */
+
+.features {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    body::before {
+        font-size: 65px;
+    }
+
+    body::after {
+        font-size: 45px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* Light Mode Background */
+
+body.light-mode {
+    background-color: #f1f5f9;
+    background-image:
+        radial-gradient(circle, rgba(124,58,237,0.12) 1px, transparent 2px),
+        linear-gradient(135deg, #f1f5f9, #e0e7ff);
+}
+/* ===== LINKCLOUD 3D HERO VISUAL ===== */
+
+.hero-visual {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    margin: 25px auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.laptop-3d {
+    position: relative;
+    width: 320px;
+    height: 210px;
+    transform: rotateX(8deg) rotateY(-12deg);
+    animation: laptopFloat 4s ease-in-out infinite;
+    z-index: 2;
+}
+
+.laptop-screen {
+    height: 190px;
+    background: linear-gradient(145deg, #172554, #312e81 55%, #164e63);
+    border: 5px solid #64748b;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(34,211,238,.35),
+                inset 0 0 25px rgba(124,58,237,.25);
+    text-align: center;
+    padding-top: 25px;
+    color: white;
+}
+
+.screen-logo {
+    font-size: 35px;
+    color: #22d3ee;
+    text-shadow: 0 0 20px #22d3ee;
+}
+
+.laptop-screen h3 {
+    font-size: 25px;
+    margin: 8px;
+    color: #a5f3fc;
+}
+
+.laptop-screen p {
+    color: #c4b5fd;
+    font-size: 16px;
+}
+
+.laptop-screen span {
+    display: inline-block;
+    margin-top: 10px;
+    color: #22d3ee;
+    font-size: 13px;
+}
+
+.laptop-base {
+    width: 370px;
+    height: 15px;
+    margin-left: -30px;
+    background: linear-gradient(90deg, #64748b, #e2e8f0, #64748b);
+    border-radius: 3px 3px 18px 18px;
+    transform: rotateX(45deg);
+    box-shadow: 0 12px 20px rgba(0,0,0,.4);
+}
+
+.cloud-3d {
+    position: absolute;
+    top: 30px;
+    right: 17%;
+    width: 110px;
+    height: 65px;
+    background: linear-gradient(135deg, #67e8f9, #6366f1);
+    border-radius: 50px;
+    box-shadow: 0 0 35px rgba(34,211,238,.5);
+    animation: cloudFloat 5s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.cloud-3d::before,
+.cloud-3d::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud-3d::before {
+    width: 55px;
+    height: 55px;
+    top: -25px;
+    left: 15px;
+}
+
+.cloud-3d::after {
+    width: 65px;
+    height: 65px;
+    top: -32px;
+    right: 12px;
+}
+
+.cloud-symbol {
+    position: relative;
+    z-index: 2;
+    font-size: 27px;
+    color: white;
+}
+
+.orbit {
+    position: absolute;
+    width: 430px;
+    height: 180px;
+    border: 2px solid rgba(34,211,238,.35);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    box-shadow: 0 0 15px rgba(34,211,238,.15);
+}
+
+.orbit-two {
+    width: 500px;
+    height: 230px;
+    border-color: rgba(168,85,247,.3);
+    transform: rotate(20deg);
+}
+
+.floating-link {
+    position: absolute;
+    left: 18%;
+    top: 45%;
+    font-size: 42px;
+    color: #22d3ee;
+    filter: drop-shadow(0 0 15px #22d3ee);
+    animation: cloudFloat 4s ease-in-out infinite;
+}
+
+.floating-star {
+    position: absolute;
+    right: 22%;
+    bottom: 45px;
+    font-size: 35px;
+    color: #c4b5fd;
+    text-shadow: 0 0 20px #a855f7;
+    animation: starGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes laptopFloat {
+    0%, 100% { transform: translateY(0) rotateX(8deg) rotateY(-12deg); }
+    50% { transform: translateY(-12px) rotateX(8deg) rotateY(-12deg); }
+}
+
+@keyframes cloudFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes starGlow {
+    from { opacity: .5; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+@media (max-width: 600px) {
+    .hero-visual {
+        height: 280px;
+    }
+
+    .laptop-3d {
+        transform: scale(.75) rotateX(8deg) rotateY(-12deg);
+    }
+
+    .cloud-3d {
+        right: 5%;
+        transform: scale(.75);
+    }
+
+    .floating-link {
+        left: 4%;
+        font-size: 28px;
+    }
+
+    .orbit {
+        width: 300px;
+    }
+}
+/* ===== FLOATING 3D PARTICLES ===== */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particles span {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 15px #22d3ee, 0 0 30px #8b5cf6;
+    animation: particleFloat 5s ease-in-out infinite;
+}
+
+.particles span:nth-child(1) { left: 10%; top: 20%; }
+.particles span:nth-child(2) { left: 25%; top: 75%; animation-delay: 1s; }
+.particles span:nth-child(3) { left: 80%; top: 25%; animation-delay: 2s; }
+.particles span:nth-child(4) { left: 90%; top: 70%; animation-delay: 1.5s; }
+.particles span:nth-child(5) { left: 40%; top: 10%; animation-delay: 2.5s; }
+.particles span:nth-child(6) { left: 65%; top: 85%; animation-delay: .5s; }
+.particles span:nth-child(7) { left: 15%; top: 50%; animation-delay: 3s; }
+.particles span:nth-child(8) { left: 75%; top: 55%; animation-delay: 1.8s; }
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0) scale(.7);
+        opacity: .4;
+    }
+    50% {
+        transform: translateY(-35px) scale(1.5);
+        opacity: 1;
+    }
+}
+/* ===== NEON CONNECTION ANIMATION ===== */
+
+.connection-line {
+    position: absolute;
+    width: 220px;
+    height: 3px;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #22d3ee,
+        #a855f7,
+        transparent
+    );
+    box-shadow: 0 0 12px #22d3ee, 0 0 25px #8b5cf6;
+    animation: connectionGlow 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+.connection-dot {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 12px #22d3ee, 0 0 25px #a855f7;
+    animation: dotTravel 2s linear infinite;
+}
+
+@keyframes connectionGlow {
+    0%, 100% { opacity: .3; }
+    50% { opacity: 1; }
+}
+
+@keyframes dotTravel {
+    from { left: 0; }
+    to { left: calc(100% - 13px); }
+}

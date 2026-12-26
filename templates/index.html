@@ -13,6 +13,7 @@
         <header class="navbar">
             <h2>⚡ Link<span>Cloud</span></h2>
             <div class="nav-tag">CLOUD BASED PROJECT</div>
+            <button id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button>
         </header>
 
         <section class="hero">
@@ -23,8 +24,42 @@
             <p class="subtitle">
                 Shorten, manage and track your URLs in one place.
             </p>
+            <div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
         </section>
+<section class="hero-visual">
 
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div class="cloud-3d">
+        <div class="cloud-symbol">🔗</div>
+    </div>
+<div class="connection-line">
+    <div class="connection-dot"></div>
+</div>
+    <div class="laptop-3d">
+        <div class="laptop-screen">
+            <div class="screen-logo">⚡</div>
+            <h3>LinkCloud</h3>
+            <p>Shorter Links</p>
+            <span>Smarter Sharing</span>
+        </div>
+        <div class="laptop-base"></div>
+    </div>
+
+    <div class="floating-link">🔗</div>
+    <div class="floating-star">✦</div>
+
+</section>
         <section class="main-card">
             <h2>Shorten Your URL</h2>
             <p>Paste your long link below to create a short link.</p>
@@ -43,11 +78,11 @@
             <div class="result">
                 <h3>Your Short URL is Ready!</h3>
                 <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+                <button onclick="copyShortURL()">Copy URL</button>
                 <br><br>
-<a href="{{ url_for('generate_qr', code=short_url.split('/')[-1]) }}"
-   target="_blank">
-   Download QR Code
-</a>
+                <a href="{{ url_for('generate_qr', code=short_url.split('/')[-1]) }}" target="_blank">
+                    Download QR Code
+                </a>
             </div>
             {% endif %}
 
@@ -57,18 +92,19 @@
         </section>
 
         <section class="features">
+
             <div class="feature-card">
                 <div class="feature-icon">🔗</div>
                 <h3>URL Shortening</h3>
                 <p>Convert long URLs into simple short links.</p>
             </div>
 
-<div class="feature-card">
-    <div class="feature-icon">▦</div>
-    <h3>QR Code Generator</h3>
-    <p>Generate and download QR codes instantly.</p>
-    <a href="/qr-generator" style="color:#22d3ee;">Create Short URL & QR</a>
-</div>
+            <div class="feature-card">
+                <div class="feature-icon">▦</div>
+                <h3>QR Code Generator</h3>
+                <p>Generate and download QR codes instantly.</p>
+                <a href="/qr-generator" style="color:#22d3ee;">Create Short URL & QR</a>
+            </div>
 
             <div class="feature-card">
                 <div class="feature-icon">📊</div>
@@ -76,6 +112,20 @@
                 <p>View and manage your previously created links.</p>
                 <a href="/history" style="color:#22d3ee;">View URL History →</a>
             </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔢</div>
+                <h3>Total URL Counter</h3>
+                <p>Total shortened URLs: {{ total_urls }}</p>
+            </div>
+        <div class="feature-card">
+    <div class="feature-icon">📈</div>
+    <h3>URL Analytics</h3>
+    <p>Track total clicks and URL performance.</p>
+    <a href="/analytics" style="color:#22d3ee;">
+        View Analytics →
+    </a>
+</div>
         </section>
 
         <footer>
@@ -83,6 +133,26 @@
         </footer>
 
     </div>
+
+    <script>
+        function copyShortURL() {
+            const url = document.querySelector(".result a").href;
+            navigator.clipboard.writeText(url);
+            alert("Short URL copied successfully!");
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+
+            const button = document.getElementById("themeToggle");
+
+            if (document.body.classList.contains("light-mode")) {
+                button.innerText = "🌙 Dark Mode";
+            } else {
+                button.innerText = "☀️ Light Mode";
+            }
+        }
+    </script>
 
 </body>
 </html>
